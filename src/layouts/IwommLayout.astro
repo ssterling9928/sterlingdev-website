@@ -1,0 +1,244 @@
+---
+// A standalone layout for the IWOMM Producer pages (/iwomm/). It deliberately doesn't use the
+// portfolio's header, and nothing on the main site links here yet.
+interface Props {
+    title: string
+    description: string
+}
+
+const { title, description } = Astro.props
+const { pathname } = Astro.url
+const nav = [
+    { href: '/iwomm/', label: 'Home' },
+    { href: '/iwomm/privacy/', label: 'Privacy Policy' },
+    { href: '/iwomm/terms/', label: 'Terms of Service' },
+]
+const year = new Date().getFullYear()
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="preload" href="/iwomm/fonts/LuckiestGuy.woff2" as="font" type="font/woff2" crossorigin />
+    </head>
+    <body>
+        <header class="bar">
+            <div class="wrap bar-inner">
+                <a href="/iwomm/" class="brand">
+                    <span class="dollar">$</span> it_works_on_my_machine
+                    <span class="muted">/ producer</span>
+                </a>
+                <nav aria-label="IWOMM Producer">
+                    {nav.map((l) => (
+                        <a href={l.href} aria-current={pathname === l.href ? 'page' : undefined}>
+                            {l.label}
+                        </a>
+                    ))}
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <slot />
+        </main>
+
+        <footer class="foot">
+            <div class="wrap foot-inner">
+                <div>
+                    <p class="foot-title">IWOMM Producer</p>
+                    <p>
+                        IWOMM Producer uses YouTube API Services. By using it, you
+                        agree to be bound by the
+                        <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+                        It is not affiliated with or endorsed by YouTube or Google.
+                    </p>
+                </div>
+                <ul class="foot-links">
+                    <li><a href="/iwomm/privacy/">Privacy Policy</a></li>
+                    <li><a href="/iwomm/terms/">Terms of Service</a></li>
+                    <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+                    <li><a href="https://myaccount.google.com/permissions">Manage Google account access</a></li>
+                    <li><a href="mailto:iwommstudio@gmail.com">iwommstudio@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="wrap copy">&copy; {year} It Works On My Machine</div>
+        </footer>
+    </body>
+</html>
+
+<style is:global>
+    @font-face {
+        font-family: 'Luckiest Guy';
+        src: url('/iwomm/fonts/LuckiestGuy.woff2') format('woff2');
+        font-display: swap;
+    }
+    @font-face {
+        font-family: Nunito;
+        src: url('/iwomm/fonts/Nunito-Black.woff2') format('woff2');
+        font-weight: 900;
+        font-display: swap;
+    }
+
+    :root {
+        --bg: #141b2d;
+        --bg-deep: #0d1222;
+        --panel: #1a2238;
+        --line: #2a3557;
+        --text: #e8ecf6;
+        --muted: #9aa5c3;
+        --green: #7cfc8a;
+        --outline: #11131c;
+        --marge: #9b7fd1;
+        --lola: #ff5fa2;
+        --dennis: #e8b931;
+        --hank: #4a7bb7;
+        --pip: #e2483d;
+        --bert: #4cbf6b;
+        --containers: #f28c28;
+        color-scheme: dark;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg-deep);
+        color: var(--text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+        color: var(--green);
+        text-underline-offset: 3px;
+    }
+
+    .wrap {
+        width: min(1120px, 100% - 40px);
+        margin-inline: auto;
+    }
+
+    .display {
+        font-family: 'Luckiest Guy', 'Arial Black', sans-serif;
+        font-weight: 400;
+        letter-spacing: 1px;
+        line-height: 1.05;
+    }
+
+    .mono {
+        font-family: 'Courier New', ui-monospace, monospace;
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    /* Header */
+    .bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+    }
+    .bar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        padding-block: 14px;
+    }
+    .brand {
+        font-family: 'Courier New', ui-monospace, monospace;
+        font-weight: 700;
+        color: var(--green);
+        text-decoration: none;
+        font-size: 17px;
+    }
+    .brand .dollar {
+        opacity: 0.7;
+    }
+    .bar nav {
+        display: flex;
+        gap: 6px 22px;
+        flex-wrap: wrap;
+    }
+    .bar nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+    }
+    .bar nav a:hover,
+    .bar nav a[aria-current='page'] {
+        color: var(--text);
+    }
+    .bar nav a[aria-current='page'] {
+        text-decoration: underline;
+        text-decoration-color: var(--green);
+        text-decoration-thickness: 2px;
+    }
+
+    /* Footer */
+    .foot {
+        margin-top: 96px;
+        border-top: 1px solid var(--line);
+        background: #0a0f1c;
+        color: var(--muted);
+        font-size: 15px;
+    }
+    .foot-inner {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 32px;
+        padding-block: 44px 24px;
+    }
+    .foot-title {
+        font-family: 'Luckiest Guy', sans-serif;
+        color: var(--text);
+        font-size: 22px;
+        letter-spacing: 1px;
+        margin: 0 0 8px;
+    }
+    .foot p {
+        margin: 0;
+        max-width: 52ch;
+    }
+    .foot a {
+        color: #c9d1e6;
+    }
+    .foot a:hover {
+        color: var(--green);
+    }
+    .foot-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+    }
+    .copy {
+        padding-block: 0 32px;
+        font-size: 13px;
+        opacity: 0.7;
+    }
+    @media (max-width: 760px) {
+        .foot-inner {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

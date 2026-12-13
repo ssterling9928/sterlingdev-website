@@ -1,0 +1,128 @@
+---
+// The shared look of the IWOMM Producer privacy policy and terms of service.
+import IwommLayout from '../../layouts/IwommLayout.astro'
+
+interface Props {
+    title: string
+    description: string
+    heading: string
+    effective: string
+    portrait: string
+    color: string
+}
+
+const { title, description, heading, effective, portrait, color } = Astro.props
+---
+
+<IwommLayout title={title} description={description}>
+    <div class="policy-head" style={`--c: ${color}`}>
+        <div class="wrap policy-head-inner">
+            <div>
+                <p class="mono kicker">IWOMM Producer</p>
+                <h1 class="display">{heading}</h1>
+                <p class="effective">Effective date: {effective}</p>
+            </div>
+            <div class="policy-art" aria-hidden="true" set:html={portrait} />
+        </div>
+    </div>
+    <article class="wrap policy">
+        <slot />
+    </article>
+</IwommLayout>
+
+<style>
+    .policy-head {
+        background:
+            radial-gradient(ellipse at 85% 50%, color-mix(in srgb, var(--c) 22%, transparent) 0%, transparent 55%),
+            var(--bg);
+        border-bottom: 1px solid var(--line);
+    }
+    .policy-head-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding-block: 48px;
+    }
+    .kicker {
+        color: var(--green);
+        margin: 0 0 6px;
+        font-size: 15px;
+    }
+    h1 {
+        font-size: clamp(38px, 6vw, 60px);
+        margin: 0 0 10px;
+        color: #fff;
+        text-shadow: 0 5px 0 var(--outline);
+    }
+    .effective {
+        margin: 0;
+        color: var(--muted);
+    }
+    .policy-art {
+        width: 170px;
+        flex-shrink: 0;
+    }
+    .policy-art :global(svg) {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .policy {
+        max-width: 760px;
+        padding-top: 40px;
+    }
+    .policy :global(h2) {
+        font-family: 'Luckiest Guy', sans-serif;
+        font-weight: 400;
+        letter-spacing: 1px;
+        font-size: 26px;
+        color: #fff;
+        margin: 44px 0 10px;
+    }
+    .policy :global(h3) {
+        font-size: 18px;
+        color: #fff;
+        margin: 22px 0 4px;
+    }
+    .policy :global(p),
+    .policy :global(li) {
+        color: #c9d1e6;
+    }
+    .policy :global(p) {
+        margin: 0 0 14px;
+    }
+    .policy :global(ul) {
+        padding-left: 22px;
+        margin: 0 0 14px;
+    }
+    .policy :global(li) {
+        margin-bottom: 8px;
+    }
+    .policy :global(strong) {
+        color: #fff;
+    }
+    .policy :global(code) {
+        font-size: 14px;
+        color: var(--green);
+        background: #0b1020;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 6px;
+    }
+    .policy :global(.callout) {
+        padding: 16px 20px;
+        border-left: 4px solid var(--green);
+        background: #0f1628;
+        border-radius: 0 12px 12px 0;
+        margin: 0 0 18px;
+    }
+
+    @media (max-width: 640px) {
+        .policy-art {
+            display: none;
+        }
+    }
+</style>

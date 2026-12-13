@@ -1,0 +1,130 @@
+---
+import PolicyPage from '../../components/iwomm/PolicyPage.astro'
+import pip from '../../assets/iwomm/cast-pip.svg?raw'
+---
+
+<PolicyPage
+    title="Privacy Policy | IWOMM Producer"
+    description="How IWOMM Producer handles information obtained through YouTube API Services."
+    heading="Privacy Policy"
+    effective="December 13, 2026"
+    portrait={pip}
+    color="var(--pip)"
+>
+    <p>
+        IWOMM Producer ("the tool") is a private, internal production tool
+        operated by the owner of the YouTube channel
+        <em>It Works On My Machine</em> ("I", "me"). It runs on my own
+        server, has no public sign-up, and its only user is me. This page
+        explains what the tool does with information obtained through YouTube
+        API Services.
+    </p>
+
+    <h2>YouTube API Services</h2>
+    <p>
+        IWOMM Producer uses YouTube API Services to upload videos I have
+        produced to my own YouTube channel.
+    </p>
+    <p class="callout">
+        <strong>Google privacy:</strong> Information handled through YouTube
+        API Services is also subject to the
+        <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.<br />
+        <strong>Terms:</strong> Use of the tool is covered by the
+        <a href="/iwomm/terms/">IWOMM Producer Terms of Service</a>, which
+        include agreeing to the
+        <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+    </p>
+
+    <h2>What information the tool accesses</h2>
+    <p>
+        When the channel owner connects their YouTube account, the tool asks
+        Google for two permissions:
+    </p>
+    <ul>
+        <li>
+            <strong>Upload videos</strong> (<code>youtube.upload</code>): to
+            upload finished episodes, with their title, description, category,
+            audience setting ("not made for kids") and privacy or scheduled
+            publish time.
+        </li>
+        <li>
+            <strong>Read basic channel information</strong>
+            (<code>youtube.readonly</code>): to show the connected channel's
+            name and picture, so I can confirm uploads go to the right channel,
+            and to check the current status of videos the tool uploaded.
+        </li>
+    </ul>
+    <p>
+        The tool does not access other channels, comments, subscribers, viewer
+        data, analytics, email addresses or any other personal information.
+    </p>
+
+    <h2>What information is stored, and for how long</h2>
+    <h3>Authorization tokens</h3>
+    <p>
+        The OAuth tokens Google issues are stored only on my private server, in
+        a file readable only by the tool, for as long as the account stays
+        connected. They are used only to perform the uploads described above.
+    </p>
+    <h3>Upload records</h3>
+    <p>
+        For each uploaded video, the tool stores its video ID, privacy status
+        (and scheduled publish time, if any) and upload date so it can link to
+        the video. These records are refreshed from YouTube at least every 30
+        days. Records for videos deleted on YouTube, and records that can't be
+        refreshed, are removed within 30 days.
+    </p>
+    <h3>Channel name and picture</h3>
+    <p>
+        These are fetched from YouTube when displayed and are not stored.
+    </p>
+
+    <h2>How information is used and shared</h2>
+    <p>
+        Information obtained through YouTube API Services is used only to
+        upload and manage my own videos as described above. It is not sold,
+        rented or shared with any third party, and it is not used for
+        advertising, profiling or any purpose unrelated to publishing my
+        videos. The tool shows no ads and serves no third-party content.
+    </p>
+
+    <h2>Cookies and device storage</h2>
+    <p>
+        The tool does not set tracking or advertising cookies. During sign-in,
+        Google's own pages may store cookies on your device under the Google
+        Privacy Policy.
+    </p>
+
+    <h2>Revoking access and deleting data</h2>
+    <ul>
+        <li>
+            <strong>In the tool:</strong> Choosing Disconnect immediately
+            revokes the tool's access with Google and deletes the stored tokens
+            and upload records.
+        </li>
+        <li>
+            <strong>Through Google:</strong> You can revoke the tool's access at
+            any time from the
+            <a href="https://myaccount.google.com/permissions">Google security settings page</a>.
+            After access is revoked this way, all related stored data is
+            deleted within 30 days.
+        </li>
+        <li>
+            <strong>By request:</strong> You can ask for any stored data to be
+            deleted by emailing the address below. It will be deleted within 7
+            days.
+        </li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+        Questions or complaints about privacy:
+        <a href="mailto:iwommstudio@gmail.com">iwommstudio@gmail.com</a>
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+        If this policy changes, the updated version will be posted on this page
+        with a new effective date.
+    </p>
+</PolicyPage>
