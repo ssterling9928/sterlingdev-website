@@ -1,0 +1,394 @@
+---
+import IwommLayout from '../../layouts/IwommLayout.astro'
+import still from '../../assets/iwomm/episode-still.svg?raw'
+import marge from '../../assets/iwomm/cast-marge.svg?raw'
+import lola from '../../assets/iwomm/cast-lola.svg?raw'
+import dennis from '../../assets/iwomm/cast-dennis.svg?raw'
+import hank from '../../assets/iwomm/cast-hank.svg?raw'
+import pip from '../../assets/iwomm/cast-pip.svg?raw'
+import bert from '../../assets/iwomm/cast-bert.svg?raw'
+import containers from '../../assets/iwomm/cast-containers.svg?raw'
+
+const steps = [
+    {
+        n: '01',
+        title: 'Write',
+        text: 'A one-line premise becomes a draft script. The creator edits every line and approves it before anything else happens.',
+    },
+    {
+        n: '02',
+        title: 'Voice',
+        text: 'Text-to-speech voices the cast. The creator records the human Admin’s lines, and every line is levelled to the same loudness.',
+    },
+    {
+        n: '03',
+        title: 'Render',
+        text: 'The approved script is animated into a vertical 1080×1920 Short: faces, reactions, effects and captions.',
+    },
+    {
+        n: '04',
+        title: 'Publish',
+        text: "The finished episode is uploaded to the series' own YouTube channel, as private, unlisted, public or scheduled.",
+    },
+]
+
+const cast = [
+    { svg: marge, name: 'Marge', role: 'the NAS', color: 'var(--marge)', line: 'Keeps fourteen copies of everything. Storage: always 99%.' },
+    { svg: lola, name: 'Lola', role: 'the Wi-Fi router', color: 'var(--lola)', line: "All traffic goes through her. Faints when upset. “Don't make me reboot.”" },
+    { svg: dennis, name: 'Dennis', role: 'the DNS server', color: 'var(--dennis)', line: '“It’s not me.” (It’s him.)' },
+    { svg: hank, name: 'Hank', role: 'the server', color: 'var(--hank)', line: "Runs everyone's VMs. “I'm not mad. My fans are just loud.”" },
+    { svg: pip, name: 'Pip', role: 'the ad blocker', color: 'var(--pip)', line: "Tiny bouncer. Blocks everything. “You're not on the list.”" },
+    { svg: bert, name: 'Bert', role: 'the UPS', color: 'var(--bert)', line: 'Treats every flicker as the apocalypse. Announces battery levels nobody asked for.' },
+    { svg: containers, name: 'The Containers', role: 'the containers', color: 'var(--containers)', line: 'Crash, respawn, and are thrilled about it every time. “We’re back!”' },
+]
+---
+
+<IwommLayout
+    title="IWOMM Producer: the studio behind It Works On My Machine"
+    description="IWOMM Producer is the private production tool behind It Works On My Machine, an animated YouTube Shorts comedy about a homelab whose hardware has feelings."
+>
+    <section class="hero">
+        <div class="wrap hero-inner">
+            <div class="hero-copy">
+                <p class="eyebrow mono">$ ./iwomm-producer --about</p>
+                <h1 class="display">
+                    The studio behind <span class="hl">It Works On My Machine</span>
+                </h1>
+                <p class="lede">
+                    <em>It Works On My Machine</em> is an animated comedy for
+                    YouTube Shorts. Inside one homelab, the hardware has
+                    feelings. When something breaks, they panic, blame each
+                    other, and the real cause is exactly what every sysadmin
+                    suspected.
+                </p>
+                <p class="lede">
+                    <strong>IWOMM Producer</strong> is the private tool the
+                    series' creator uses to write, voice, render and publish
+                    each episode to the series' own YouTube channel. It has no
+                    public sign-up.
+                </p>
+                <div class="actions">
+                    <a class="btn primary" href="#youtube">How it uses YouTube</a>
+                    <a class="btn" href="/iwomm/privacy/">Privacy Policy</a>
+                </div>
+            </div>
+            <figure class="phone" aria-label="A still from an episode">
+                <div class="phone-screen" set:html={still} />
+                <figcaption class="mono">ep001 · "It's Always DNS"</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="wrap section">
+        <p class="kicker mono">// the pipeline</p>
+        <h2 class="display">From premise to Short</h2>
+        <ol class="steps">
+            {steps.map((s) => (
+                <li class="step">
+                    <span class="step-n mono">{s.n}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+
+    <section id="youtube" class="wrap section">
+        <p class="kicker mono">// youtube api services</p>
+        <h2 class="display">How IWOMM Producer uses YouTube</h2>
+        <p class="section-lede">
+            IWOMM Producer uses YouTube API Services to upload finished
+            episodes to the series' own channel. The channel owner connects
+            their account with Google sign-in, and the tool asks for only two
+            permissions.
+        </p>
+        <div class="cards">
+            <article class="card">
+                <code>youtube.upload</code>
+                <h3>Upload videos</h3>
+                <p>
+                    Uploads a finished episode with its title, description,
+                    category, "not made for kids" audience setting, and privacy
+                    or scheduled publish time.
+                </p>
+            </article>
+            <article class="card">
+                <code>youtube.readonly</code>
+                <h3>Read basic channel information</h3>
+                <p>
+                    Shows the connected channel's name and picture, so uploads
+                    go to the right place, and checks the status of videos the
+                    tool uploaded.
+                </p>
+            </article>
+            <article class="card">
+                <code>never</code>
+                <h3>What it doesn't touch</h3>
+                <p>
+                    Other channels, comments, subscribers, viewer data,
+                    analytics and email addresses. Nothing is sold, shared or
+                    used for advertising.
+                </p>
+            </article>
+            <article class="card">
+                <code>revoke</code>
+                <h3>Disconnect any time</h3>
+                <p>
+                    Disconnect in the tool, or remove access from your
+                    <a href="https://myaccount.google.com/permissions">Google Account</a>.
+                    Stored tokens and upload records are deleted.
+                </p>
+            </article>
+        </div>
+        <p class="legal-line">
+            By using IWOMM Producer, you agree to be bound by the
+            <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+            Read the <a href="/iwomm/privacy/">Privacy Policy</a>, the
+            <a href="/iwomm/terms/">Terms of Service</a> and the
+            <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+        </p>
+    </section>
+
+    <section class="wrap section">
+        <p class="kicker mono">// the cast</p>
+        <h2 class="display">Meet the rack</h2>
+        <ul class="cast">
+            {cast.map((c) => (
+                <li class="member" style={`--c: ${c.color}`}>
+                    <div class="portrait" set:html={c.svg} />
+                    <h3 class="display">{c.name}</h3>
+                    <p class="role mono">{c.role}</p>
+                    <p>{c.line}</p>
+                </li>
+            ))}
+        </ul>
+    </section>
+</IwommLayout>
+
+<style>
+    .hero {
+        background:
+            radial-gradient(ellipse at 75% 30%, #1d2742 0%, transparent 60%),
+            var(--bg);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+    }
+    .hero-inner {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 56px;
+        align-items: center;
+        padding-block: 72px;
+    }
+    .eyebrow {
+        color: var(--green);
+        margin: 0 0 14px;
+        font-size: 15px;
+    }
+    h1 {
+        font-size: clamp(42px, 6vw, 68px);
+        margin: 0 0 22px;
+        color: #fff;
+        text-shadow: 0 5px 0 var(--outline);
+    }
+    .hl {
+        color: var(--dennis);
+    }
+    .lede {
+        font-size: 18px;
+        color: #c9d1e6;
+        max-width: 56ch;
+        margin: 0 0 14px;
+    }
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+    }
+    .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+    }
+    .btn:hover {
+        border-color: var(--muted);
+    }
+    .btn.primary {
+        background: var(--green);
+        border-color: var(--green);
+        color: #0b1a0f;
+    }
+
+    .phone {
+        margin: 0;
+        justify-self: center;
+        width: min(340px, 100%);
+        padding: 12px;
+        border-radius: 44px;
+        background: #05070d;
+        border: 2px solid var(--line);
+        box-shadow:
+            0 40px 80px -20px #000c,
+            0 0 0 8px #0a0f1c;
+        transform: rotate(2.5deg);
+    }
+    .phone-screen {
+        border-radius: 32px;
+        overflow: hidden;
+        aspect-ratio: 9 / 16;
+        line-height: 0;
+    }
+    .phone-screen :global(svg) {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    .phone figcaption {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        padding-top: 10px;
+    }
+
+    .section {
+        padding-top: 88px;
+    }
+    .kicker {
+        color: var(--green);
+        margin: 0 0 6px;
+        font-size: 15px;
+    }
+    h2 {
+        font-size: clamp(32px, 4vw, 46px);
+        margin: 0 0 28px;
+        color: #fff;
+    }
+    .section-lede {
+        max-width: 68ch;
+        color: #c9d1e6;
+        margin: -10px 0 30px;
+    }
+
+    .steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+    .step {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+    }
+    .step-n {
+        color: var(--green);
+        font-weight: 700;
+    }
+    .step h3,
+    .card h3 {
+        margin: 6px 0 8px;
+        font-size: 20px;
+        color: #fff;
+    }
+    .step p,
+    .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15.5px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+    .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+    }
+    .card code {
+        font-size: 13px;
+        color: var(--green);
+        background: #0b1020;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 8px;
+    }
+    .legal-line {
+        margin-top: 26px;
+        padding: 16px 20px;
+        border-left: 4px solid var(--green);
+        background: #0f1628;
+        border-radius: 0 12px 12px 0;
+        color: #c9d1e6;
+    }
+
+    .cast {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+    }
+    .member {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-top: 5px solid var(--c);
+        border-radius: 18px;
+        padding: 18px 20px 22px;
+    }
+    .portrait {
+        background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 30%, transparent) 0%, transparent 65%);
+        border-radius: 14px;
+        margin-bottom: 8px;
+    }
+    .portrait :global(svg) {
+        display: block;
+        width: 72%;
+        height: auto;
+        margin-inline: auto;
+        overflow: visible;
+    }
+    .member h3 {
+        margin: 0;
+        font-size: 26px;
+        color: var(--c);
+    }
+    .role {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+    .member p:last-child {
+        margin: 0;
+        font-size: 15px;
+        color: #c9d1e6;
+    }
+
+    @media (max-width: 900px) {
+        .hero-inner {
+            grid-template-columns: 1fr;
+            padding-block: 48px;
+        }
+        .steps {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 560px) {
+        .steps,
+        .cards {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
