@@ -280,8 +280,8 @@ export const projects: Project[] = [
                 },
                 {
                     type: 'row',
-                    key: "Entry 11",
-                    text: 'Nov 2026 · Lots of Changes', 
+                    key: 'Entry11',
+                    text: 'Nov 2026 · Lots of Changes',
                 },
             ],
         },
@@ -293,7 +293,7 @@ export const projects: Project[] = [
         status: 'ongoing',
         writeup:
             "My personal dev journal, where I post about development and career building to keep my skills sharp and my learning on track. It started as a series of daily challenges, from reverse-engineering a project to building against an API and hunting bugs, and now follows my real work: the Figma designs and backend APIs behind my homelab dashboard, fixing a crash in Wizard's Quiz that Apple's review caught, and new hardware for my home lab.",
-        facts: [{ label: 'entries', value: '10 so far, and counting' }],
+        facts: [{ label: 'entries', value: '11 so far, and counting' }],
         stack: ['Markdown', 'Git & GitHub'],
         links: [
             {
