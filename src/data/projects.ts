@@ -278,6 +278,11 @@ export const projects: Project[] = [
                     key: 'Entry10',
                     text: 'Aug 2026 · new homelab hardware',
                 },
+                {
+                    type: 'row',
+                    key: "Entry 11",
+                    text: 'Nov 2026 · Lots of Changes', 
+                },
             ],
         },
         href: 'https://github.com/ssterling9928/DevJournal',
